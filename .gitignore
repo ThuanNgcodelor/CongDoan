@@ -1,0 +1,22 @@
+# Bí mật và cấu hình máy
+.env
+.env.*
+!.env.example
+
+# DỮ LIỆU THẬT CỦA CÔNG ĐOÀN – không bao giờ commit
+tai-lieu-nguon/
+storage/
+tests/golden/
+*.xls
+*.xlsx
+!mau-xuat-excel/**/*.xlsx
+
+# Phụ thuộc và sản phẩm build
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+__pycache__/
+.DS_Store

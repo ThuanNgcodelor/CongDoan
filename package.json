@@ -1,0 +1,28 @@
+{
+  "name": "cfc-cong-doan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ứng dụng quản lý Công đoàn Công ty CFC",
+  "packageManager": "pnpm@9.15.4",
+  "engines": { "node": ">=22 <23" },
+  "scripts": {
+    "dev:api": "pnpm --filter @cfc/backend dev",
+    "dev:web": "pnpm --filter @cfc/frontend dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter @cfc/backend db:migrate",
+    "tao-quan-tri": "pnpm --filter @cfc/backend tao-quan-tri"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

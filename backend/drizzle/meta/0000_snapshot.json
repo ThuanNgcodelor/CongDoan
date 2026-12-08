@@ -1,0 +1,1824 @@
+{
+  "version": "5",
+  "dialect": "mysql",
+  "id": "8e363f0f-d964-4f03-8e3f-92e85648ef43",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "binh_luan": {
+      "name": "binh_luan",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "cong_viec_id": {
+          "name": "cong_viec_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "noi_dung": {
+          "name": "noi_dung",
+          "type": "varchar(2000)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_binh_luan_cv": {
+          "name": "ix_binh_luan_cv",
+          "columns": [
+            "cong_viec_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "binh_luan_cong_viec_id_cong_viec_id_fk": {
+          "name": "binh_luan_cong_viec_id_cong_viec_id_fk",
+          "tableFrom": "binh_luan",
+          "tableTo": "cong_viec",
+          "columnsFrom": [
+            "cong_viec_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "binh_luan_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "binh_luan_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "binh_luan",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "binh_luan_id": {
+          "name": "binh_luan_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cau_hinh_he_thong": {
+      "name": "cau_hinh_he_thong",
+      "columns": {
+        "khoa": {
+          "name": "khoa",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "gia_tri": {
+          "name": "gia_tri",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cap_nhat_boi": {
+          "name": "cap_nhat_boi",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "cau_hinh_he_thong_cap_nhat_boi_nguoi_dung_id_fk": {
+          "name": "cau_hinh_he_thong_cap_nhat_boi_nguoi_dung_id_fk",
+          "tableFrom": "cau_hinh_he_thong",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "cap_nhat_boi"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cau_hinh_he_thong_khoa": {
+          "name": "cau_hinh_he_thong_khoa",
+          "columns": [
+            "khoa"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cong_van_den": {
+      "name": "cong_van_den",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nam": {
+          "name": "nam",
+          "type": "smallint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "so_den": {
+          "name": "so_den",
+          "type": "int unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "so_ky_hieu": {
+          "name": "so_ky_hieu",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "loai_van_ban": {
+          "name": "loai_van_ban",
+          "type": "enum('cong_van','quyet_dinh','ke_hoach','thong_bao','huong_dan','giay_moi','khac')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ngay_van_ban": {
+          "name": "ngay_van_ban",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ngay_nhan": {
+          "name": "ngay_nhan",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "co_quan_ban_hanh": {
+          "name": "co_quan_ban_hanh",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "trich_yeu": {
+          "name": "trich_yeu",
+          "type": "varchar(1000)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "do_khan": {
+          "name": "do_khan",
+          "type": "enum('thuong','khan','hoa_toc')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'thuong'"
+        },
+        "han_xu_ly": {
+          "name": "han_xu_ly",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ghi_chu": {
+          "name": "ghi_chu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "enum('tiep_nhan','dang_xu_ly','cho_duyet','hoan_thanh','luu_tham_khao')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'tiep_nhan'"
+        },
+        "nguoi_tiep_nhan_id": {
+          "name": "nguoi_tiep_nhan_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "uq_cvd_so_den": {
+          "name": "uq_cvd_so_den",
+          "columns": [
+            "nam",
+            "so_den"
+          ],
+          "isUnique": true
+        },
+        "ix_cvd_trang_thai": {
+          "name": "ix_cvd_trang_thai",
+          "columns": [
+            "trang_thai"
+          ],
+          "isUnique": false
+        },
+        "ix_cvd_ngay_nhan": {
+          "name": "ix_cvd_ngay_nhan",
+          "columns": [
+            "ngay_nhan"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "cong_van_den_nguoi_tiep_nhan_id_nguoi_dung_id_fk": {
+          "name": "cong_van_den_nguoi_tiep_nhan_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_den",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_tiep_nhan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cong_van_den_id": {
+          "name": "cong_van_den_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cong_van_di": {
+      "name": "cong_van_di",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "loai_bao_cao_id": {
+          "name": "loai_bao_cao_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nam": {
+          "name": "nam",
+          "type": "smallint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ky": {
+          "name": "ky",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "trich_yeu": {
+          "name": "trich_yeu",
+          "type": "varchar(1000)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "noi_nhan": {
+          "name": "noi_nhan",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "noi_dung": {
+          "name": "noi_dung",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "han_gui": {
+          "name": "han_gui",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "enum('nhap','cho_duyet','tra_lai','da_duyet','da_phat_hanh','huy')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'nhap'"
+        },
+        "phien_ban": {
+          "name": "phien_ban",
+          "type": "int unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "so_ky_hieu": {
+          "name": "so_ky_hieu",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ngay_phat_hanh": {
+          "name": "ngay_phat_hanh",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nam_phat_hanh": {
+          "name": "nam_phat_hanh",
+          "type": "smallint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ly_do_tra_lai": {
+          "name": "ly_do_tra_lai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cong_van_den_id": {
+          "name": "cong_van_den_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cong_viec_id": {
+          "name": "cong_viec_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_lap_id": {
+          "name": "nguoi_lap_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nguoi_trinh_id": {
+          "name": "nguoi_trinh_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_duyet_id": {
+          "name": "nguoi_duyet_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "duyet_luc": {
+          "name": "duyet_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_phat_hanh_id": {
+          "name": "nguoi_phat_hanh_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_cvdi_loai": {
+          "name": "ix_cvdi_loai",
+          "columns": [
+            "loai_bao_cao_id",
+            "nam"
+          ],
+          "isUnique": false
+        },
+        "ix_cvdi_trang_thai": {
+          "name": "ix_cvdi_trang_thai",
+          "columns": [
+            "trang_thai"
+          ],
+          "isUnique": false
+        },
+        "ix_cvdi_lap": {
+          "name": "ix_cvdi_lap",
+          "columns": [
+            "nguoi_lap_id"
+          ],
+          "isUnique": false
+        },
+        "uq_cvdi_so": {
+          "name": "uq_cvdi_so",
+          "columns": [
+            "nam_phat_hanh",
+            "so_ky_hieu"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "cong_van_di_loai_bao_cao_id_loai_bao_cao_id_fk": {
+          "name": "cong_van_di_loai_bao_cao_id_loai_bao_cao_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "loai_bao_cao",
+          "columnsFrom": [
+            "loai_bao_cao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_cong_van_den_id_cong_van_den_id_fk": {
+          "name": "cong_van_di_cong_van_den_id_cong_van_den_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "cong_van_den",
+          "columnsFrom": [
+            "cong_van_den_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_cong_viec_id_cong_viec_id_fk": {
+          "name": "cong_van_di_cong_viec_id_cong_viec_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "cong_viec",
+          "columnsFrom": [
+            "cong_viec_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_nguoi_lap_id_nguoi_dung_id_fk": {
+          "name": "cong_van_di_nguoi_lap_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_lap_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_nguoi_trinh_id_nguoi_dung_id_fk": {
+          "name": "cong_van_di_nguoi_trinh_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_trinh_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_nguoi_duyet_id_nguoi_dung_id_fk": {
+          "name": "cong_van_di_nguoi_duyet_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_duyet_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_nguoi_phat_hanh_id_nguoi_dung_id_fk": {
+          "name": "cong_van_di_nguoi_phat_hanh_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_di",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_phat_hanh_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cong_van_di_id": {
+          "name": "cong_van_di_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cong_van_di_phien_ban": {
+      "name": "cong_van_di_phien_ban",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "cong_van_di_id": {
+          "name": "cong_van_di_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "phien_ban": {
+          "name": "phien_ban",
+          "type": "int unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "du_lieu": {
+          "name": "du_lieu",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ly_do": {
+          "name": "ly_do",
+          "type": "varchar(2000)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_cvdi_pb": {
+          "name": "ix_cvdi_pb",
+          "columns": [
+            "cong_van_di_id",
+            "phien_ban"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "cong_van_di_phien_ban_cong_van_di_id_cong_van_di_id_fk": {
+          "name": "cong_van_di_phien_ban_cong_van_di_id_cong_van_di_id_fk",
+          "tableFrom": "cong_van_di_phien_ban",
+          "tableTo": "cong_van_di",
+          "columnsFrom": [
+            "cong_van_di_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "cong_van_di_phien_ban_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "cong_van_di_phien_ban_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_van_di_phien_ban",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cong_van_di_phien_ban_id": {
+          "name": "cong_van_di_phien_ban_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cong_viec": {
+      "name": "cong_viec",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "tieu_de": {
+          "name": "tieu_de",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mo_ta": {
+          "name": "mo_ta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cong_van_den_id": {
+          "name": "cong_van_den_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_giao_id": {
+          "name": "nguoi_giao_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nguoi_phu_trach_id": {
+          "name": "nguoi_phu_trach_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "han_hoan_thanh": {
+          "name": "han_hoan_thanh",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "do_uu_tien": {
+          "name": "do_uu_tien",
+          "type": "enum('thap','trung_binh','cao')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'trung_binh'"
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "enum('moi_giao','dang_xu_ly','cho_duyet','tra_lai','hoan_thanh','huy')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'moi_giao'"
+        },
+        "tien_do": {
+          "name": "tien_do",
+          "type": "tinyint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "ket_qua": {
+          "name": "ket_qua",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_duyet_id": {
+          "name": "nguoi_duyet_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "duyet_luc": {
+          "name": "duyet_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_cv_phu_trach": {
+          "name": "ix_cv_phu_trach",
+          "columns": [
+            "nguoi_phu_trach_id",
+            "trang_thai"
+          ],
+          "isUnique": false
+        },
+        "ix_cv_giao": {
+          "name": "ix_cv_giao",
+          "columns": [
+            "nguoi_giao_id"
+          ],
+          "isUnique": false
+        },
+        "ix_cv_han": {
+          "name": "ix_cv_han",
+          "columns": [
+            "han_hoan_thanh"
+          ],
+          "isUnique": false
+        },
+        "ix_cv_cvd": {
+          "name": "ix_cv_cvd",
+          "columns": [
+            "cong_van_den_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "cong_viec_cong_van_den_id_cong_van_den_id_fk": {
+          "name": "cong_viec_cong_van_den_id_cong_van_den_id_fk",
+          "tableFrom": "cong_viec",
+          "tableTo": "cong_van_den",
+          "columnsFrom": [
+            "cong_van_den_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_viec_nguoi_giao_id_nguoi_dung_id_fk": {
+          "name": "cong_viec_nguoi_giao_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_viec",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_giao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_viec_nguoi_phu_trach_id_nguoi_dung_id_fk": {
+          "name": "cong_viec_nguoi_phu_trach_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_viec",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_phu_trach_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cong_viec_nguoi_duyet_id_nguoi_dung_id_fk": {
+          "name": "cong_viec_nguoi_duyet_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_viec",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_duyet_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cong_viec_id": {
+          "name": "cong_viec_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "cong_viec_phoi_hop": {
+      "name": "cong_viec_phoi_hop",
+      "columns": {
+        "cong_viec_id": {
+          "name": "cong_viec_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "ix_cvph_nguoi": {
+          "name": "ix_cvph_nguoi",
+          "columns": [
+            "nguoi_dung_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "cong_viec_phoi_hop_cong_viec_id_cong_viec_id_fk": {
+          "name": "cong_viec_phoi_hop_cong_viec_id_cong_viec_id_fk",
+          "tableFrom": "cong_viec_phoi_hop",
+          "tableTo": "cong_viec",
+          "columnsFrom": [
+            "cong_viec_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "cong_viec_phoi_hop_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "cong_viec_phoi_hop_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "cong_viec_phoi_hop",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cong_viec_phoi_hop_cong_viec_id_nguoi_dung_id_pk": {
+          "name": "cong_viec_phoi_hop_cong_viec_id_nguoi_dung_id_pk",
+          "columns": [
+            "cong_viec_id",
+            "nguoi_dung_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "lich_su_xu_ly": {
+      "name": "lich_su_xu_ly",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "doi_tuong": {
+          "name": "doi_tuong",
+          "type": "enum('cong_van_den','cong_van_di','cong_viec')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "doi_tuong_id": {
+          "name": "doi_tuong_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hanh_dong": {
+          "name": "hanh_dong",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tu_trang_thai": {
+          "name": "tu_trang_thai",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "den_trang_thai": {
+          "name": "den_trang_thai",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ghi_chu": {
+          "name": "ghi_chu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_lich_su_doi_tuong": {
+          "name": "ix_lich_su_doi_tuong",
+          "columns": [
+            "doi_tuong",
+            "doi_tuong_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "lich_su_xu_ly_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "lich_su_xu_ly_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "lich_su_xu_ly",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "lich_su_xu_ly_id": {
+          "name": "lich_su_xu_ly_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "loai_bao_cao": {
+      "name": "loai_bao_cao",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "ma": {
+          "name": "ma",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ten": {
+          "name": "ten",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mo_ta": {
+          "name": "mo_ta",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "thu_tu": {
+          "name": "thu_tu",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 50
+        },
+        "dang_dung": {
+          "name": "dang_dung",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "uq_loai_bao_cao_ma": {
+          "name": "uq_loai_bao_cao_ma",
+          "columns": [
+            "ma"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "loai_bao_cao_id": {
+          "name": "loai_bao_cao_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "nguoi_dung": {
+      "name": "nguoi_dung",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "ten_dang_nhap": {
+          "name": "ten_dang_nhap",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ho_ten": {
+          "name": "ho_ten",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(190)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "chuc_vu": {
+          "name": "chuc_vu",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "mat_khau_hash": {
+          "name": "mat_khau_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "trang_thai": {
+          "name": "trang_thai",
+          "type": "enum('hoat_dong','khoa')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'hoat_dong'"
+        },
+        "phai_doi_mat_khau": {
+          "name": "phai_doi_mat_khau",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "dang_nhap_cuoi": {
+          "name": "dang_nhap_cuoi",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "uq_nguoi_dung_ten": {
+          "name": "uq_nguoi_dung_ten",
+          "columns": [
+            "ten_dang_nhap"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "nguoi_dung_vai_tro": {
+      "name": "nguoi_dung_vai_tro",
+      "columns": {
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vai_tro_id": {
+          "name": "vai_tro_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "nguoi_dung_vai_tro_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "nguoi_dung_vai_tro_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "nguoi_dung_vai_tro",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "nguoi_dung_vai_tro_vai_tro_id_vai_tro_id_fk": {
+          "name": "nguoi_dung_vai_tro_vai_tro_id_vai_tro_id_fk",
+          "tableFrom": "nguoi_dung_vai_tro",
+          "tableTo": "vai_tro",
+          "columnsFrom": [
+            "vai_tro_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "nguoi_dung_vai_tro_nguoi_dung_id_vai_tro_id_pk": {
+          "name": "nguoi_dung_vai_tro_nguoi_dung_id_vai_tro_id_pk",
+          "columns": [
+            "nguoi_dung_id",
+            "vai_tro_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "nhat_ky": {
+      "name": "nhat_ky",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nguoi_dung_id": {
+          "name": "nguoi_dung_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "hanh_dong": {
+          "name": "hanh_dong",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "doi_tuong": {
+          "name": "doi_tuong",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "doi_tuong_id": {
+          "name": "doi_tuong_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ly_do": {
+          "name": "ly_do",
+          "type": "varchar(2000)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "thay_doi": {
+          "name": "thay_doi",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ip": {
+          "name": "ip",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_nhat_ky_doi_tuong": {
+          "name": "ix_nhat_ky_doi_tuong",
+          "columns": [
+            "doi_tuong",
+            "doi_tuong_id"
+          ],
+          "isUnique": false
+        },
+        "ix_nhat_ky_thoi_gian": {
+          "name": "ix_nhat_ky_thoi_gian",
+          "columns": [
+            "tao_luc"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "nhat_ky_nguoi_dung_id_nguoi_dung_id_fk": {
+          "name": "nhat_ky_nguoi_dung_id_nguoi_dung_id_fk",
+          "tableFrom": "nhat_ky",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_dung_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "nhat_ky_id": {
+          "name": "nhat_ky_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "tep_dinh_kem": {
+      "name": "tep_dinh_kem",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "doi_tuong": {
+          "name": "doi_tuong",
+          "type": "enum('cong_van_den','cong_van_di','cong_viec')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "doi_tuong_id": {
+          "name": "doi_tuong_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ten_goc": {
+          "name": "ten_goc",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "duong_dan": {
+          "name": "duong_dan",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mime": {
+          "name": "mime",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kich_thuoc": {
+          "name": "kich_thuoc",
+          "type": "int unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nguoi_tai_len_id": {
+          "name": "nguoi_tai_len_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "da_xoa": {
+          "name": "da_xoa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_tep_doi_tuong": {
+          "name": "ix_tep_doi_tuong",
+          "columns": [
+            "doi_tuong",
+            "doi_tuong_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "tep_dinh_kem_nguoi_tai_len_id_nguoi_dung_id_fk": {
+          "name": "tep_dinh_kem_nguoi_tai_len_id_nguoi_dung_id_fk",
+          "tableFrom": "tep_dinh_kem",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_tai_len_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "tep_dinh_kem_id": {
+          "name": "tep_dinh_kem_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "thong_bao": {
+      "name": "thong_bao",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nguoi_nhan_id": {
+          "name": "nguoi_nhan_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tieu_de": {
+          "name": "tieu_de",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "noi_dung": {
+          "name": "noi_dung",
+          "type": "varchar(1000)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "lien_ket": {
+          "name": "lien_ket",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "da_doc": {
+          "name": "da_doc",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "khoa_chong_trung": {
+          "name": "khoa_chong_trung",
+          "type": "varchar(190)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "ix_thong_bao_nhan": {
+          "name": "ix_thong_bao_nhan",
+          "columns": [
+            "nguoi_nhan_id",
+            "da_doc"
+          ],
+          "isUnique": false
+        },
+        "uq_thong_bao_chong_trung": {
+          "name": "uq_thong_bao_chong_trung",
+          "columns": [
+            "khoa_chong_trung"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "thong_bao_nguoi_nhan_id_nguoi_dung_id_fk": {
+          "name": "thong_bao_nguoi_nhan_id_nguoi_dung_id_fk",
+          "tableFrom": "thong_bao",
+          "tableTo": "nguoi_dung",
+          "columnsFrom": [
+            "nguoi_nhan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "thong_bao_id": {
+          "name": "thong_bao_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "vai_tro": {
+      "name": "vai_tro",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "ma": {
+          "name": "ma",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ten": {
+          "name": "ten",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mo_ta": {
+          "name": "mo_ta",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tao_luc": {
+          "name": "tao_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        },
+        "cap_nhat_luc": {
+          "name": "cap_nhat_luc",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(3)"
+        }
+      },
+      "indexes": {
+        "uq_vai_tro_ma": {
+          "name": "uq_vai_tro_ma",
+          "columns": [
+            "ma"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "vai_tro_id": {
+          "name": "vai_tro_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "vai_tro_quyen": {
+      "name": "vai_tro_quyen",
+      "columns": {
+        "vai_tro_id": {
+          "name": "vai_tro_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quyen": {
+          "name": "quyen",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "vai_tro_quyen_vai_tro_id_vai_tro_id_fk": {
+          "name": "vai_tro_quyen_vai_tro_id_vai_tro_id_fk",
+          "tableFrom": "vai_tro_quyen",
+          "tableTo": "vai_tro",
+          "columnsFrom": [
+            "vai_tro_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "vai_tro_quyen_vai_tro_id_quyen_pk": {
+          "name": "vai_tro_quyen_vai_tro_id_quyen_pk",
+          "columns": [
+            "vai_tro_id",
+            "quyen"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    }
+  },
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {},
+    "indexes": {}
+  }
+}

@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/* Design tokens – Công đoàn CFC. Màu chủ đạo xanh dương; trạng thái dùng màu + chữ (không chỉ dựa vào màu). */
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Vùng chạm tối thiểu 44px trên thiết bị cảm ứng */
+@media (pointer: coarse) {
+  .cham {
+    min-height: 44px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
